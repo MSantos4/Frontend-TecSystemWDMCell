@@ -14,7 +14,6 @@ function login() {
             senha: senha
         })
     })
-        .then(response => response.json())
         .then(data => {
             if (data.token) {
                 // sucesso login, logica de troca de página deixando login hidden e tirando hidden da div inicio 
@@ -27,4 +26,19 @@ function login() {
             // alerta erro requisição
         }
         )
+}
+
+function logout() {
+    trocarTela('login');
+}
+
+function loginTeste() {
+    var usuario = document.getElementById("loginform-usuario").value;
+    var senha = document.getElementById("loginform-senha").value;
+
+    if (usuario === "admin" && senha === "admin") {
+        trocarTela('inicio');
+    } else {
+        alert("Usuário ou senha inválidos!");
+    }
 }

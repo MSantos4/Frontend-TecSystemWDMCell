@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="styles/global.css" />
-    <link rel="stylesheet" href="styles/sidebar.css">
+    <link rel="stylesheet" href="styles/sidebar.css" />
+    <link rel="stylesheet" href="styles/telainicio.css">
     <title>WDM Cell</title>
   </head>
   <body>
@@ -43,11 +44,10 @@
             </ul>
           </nav>
         </aside>
-
       </div>
 
-      <div class="tela tela-inicio" style="display: none; background: red;">
-        <aside cAdministração lass="menu-lateral">
+      <div class="tela tela-inicio" style="display: none">
+        <aside class="menu-lateral">
           <h2>Menu do Sistema</h2>
           <nav class="navegacao">
             <ul>
@@ -80,45 +80,114 @@
             </ul>
           </nav>
         </aside>
+        <section>
+          <div>
+            <div>
+              <img src="./assets/logo/logo-var3.svg" alt="logo" />
+            </div>
+
+            <div>
+              <div>
+                <div>
+                  <h2>Seja bem vindo(a): <span>Mirella Santos</span></h2>
+                  <p>Nivel de acesso: <strong>Gerente</strong></p>
+                </div>
+                <div>
+                  <div>
+                    <h1>Últimas Vendas</h1>
+                    <div>
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Marca</th>
+                            <th>Modelo</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Ola amigos</td>
+                            <td>Ola amigos</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h2>Acesso Rápido</h2>
+                    <div>
+                      <article>
+                        <img
+                          src="./assets/icons/whitecustomer-icon.svg"
+                          alt="customer-icon"
+                        />
+                        <p>Novo Cliente</p>
+                      </article>
+                      <article>
+                        <img
+                          src="./assets/icons/whiteproduct-icon.svg"
+                          alt="product-icon"
+                        />
+                        <p>Novo Produto</p>
+                      </article>
+                      <article>
+                        <img
+                          src="./assets/icons/whitecashier-icon.svg"
+                          alt="sales-icon"
+                        />
+                        <p>Nova Venda</p>
+                      </article>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div>
+                  <h2>Estoque:</h2>
+                  <div>
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Marca</th>
+                          <th>Modelo</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Ola amigos</td>
+                          <td>Ola amigos</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div>
+                  <div>
+                    <div>
+                      <h3>Produtos em estoque</h3>
+                      <span>220</span>
+                    </div>
+                    <div>
+                      <div>
+                        <p>Valor do custo: <span>R$4000</span></p>
+                        <p>Valor da venda: <span>R$6000</span></p>
+                      </div>
+                      <h3>Lucro estimado: R$6000</h3>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
       </div>
 
-      <div class="tela tela-clientes" style="display: none; background: rgb(96, 71, 71);">
-        <aside cAdministração lass="menu-lateral">
-          <h2>Menu do Sistema</h2>
-          <nav class="navegacao">
-            <ul>
-              <li onclick="trocarTela('inicio')">
-                <img src="assets/icons/home-icon.svg" alt="icone casa" /> Início
-              </li>
-              <li onclick="trocarTela('produtos')">
-                <img src="assets/icons/product-icon.svg" alt="" /> Produtos
-              </li>
-              <li onclick="trocarTela('clientes')">
-                <img src="assets/icons/customer-icon.svg" alt="" /> Clientes
-              </li>
-              <li onclick="trocarTela('vendas')">
-                <img src="assets/icons/cashier-icon.svg" alt="" /> Vendas
-              </li>
-              <li onclick="trocarTela('caixa')">
-                <img src="assets/icons/cashier-icon.svg" alt="" /> Caixa
-              </li>
-            </ul>
-          </nav>
-
-          <nav>
-            <ul>
-              <li onclick="trocarTela('funcionarios')">
-                <img src="assets/icons/adm-icon.svg" alt="" /> Administração
-              </li>
-              <li onclick="logout()">
-                <img src="assets/icons/logout-icon.svg" alt="" /> Sair
-              </li>
-            </ul>
-          </nav>
-        </aside>
-      </div>
-
-      <div class="tela tela-produtos" style="display: none; background: rgb(62, 171, 104);">
+      <div
+        class="tela tela-clientes"
+        style="display: none; background: rgb(96, 71, 71)"
+      >
         <aside class="menu-lateral">
           <h2>Menu do Sistema</h2>
           <nav class="navegacao">
@@ -154,7 +223,10 @@
         </aside>
       </div>
 
-      <div class="tela tela-funcionarios" style="display: none; background: rgb(0, 72, 255);">
+      <div
+        class="tela tela-produtos"
+        style="display: none; background: rgb(62, 171, 104)"
+      >
         <aside class="menu-lateral">
           <h2>Menu do Sistema</h2>
           <nav class="navegacao">
@@ -190,7 +262,10 @@
         </aside>
       </div>
 
-      <div class="tela tela-vendas" style="display: none; background: rgb(255, 242, 0);">
+      <div
+        class="tela tela-funcionarios"
+        style="display: none; background: rgb(0, 72, 255)"
+      >
         <aside class="menu-lateral">
           <h2>Menu do Sistema</h2>
           <nav class="navegacao">
@@ -226,7 +301,49 @@
         </aside>
       </div>
 
-      <div class="tela tela-caixa" style="display: none; background: rgb(255, 0, 247);">
+      <div
+        class="tela tela-vendas"
+        style="display: none; background: rgb(255, 242, 0)"
+      >
+        <aside class="menu-lateral">
+          <h2>Menu do Sistema</h2>
+          <nav class="navegacao">
+            <ul>
+              <li onclick="trocarTela('inicio')">
+                <img src="assets/icons/home-icon.svg" alt="icone casa" /> Início
+              </li>
+              <li onclick="trocarTela('produtos')">
+                <img src="assets/icons/product-icon.svg" alt="" /> Produtos
+              </li>
+              <li onclick="trocarTela('clientes')">
+                <img src="assets/icons/customer-icon.svg" alt="" /> Clientes
+              </li>
+              <li onclick="trocarTela('vendas')">
+                <img src="assets/icons/cashier-icon.svg" alt="" /> Vendas
+              </li>
+              <li onclick="trocarTela('caixa')">
+                <img src="assets/icons/cashier-icon.svg" alt="" /> Caixa
+              </li>
+            </ul>
+          </nav>
+
+          <nav>
+            <ul>
+              <li onclick="trocarTela('funcionarios')">
+                <img src="assets/icons/adm-icon.svg" alt="" /> Administração
+              </li>
+              <li onclick="logout()">
+                <img src="assets/icons/logout-icon.svg" alt="" /> Sair
+              </li>
+            </ul>
+          </nav>
+        </aside>
+      </div>
+
+      <div
+        class="tela tela-caixa"
+        style="display: none; background: rgb(255, 0, 247)"
+      >
         <aside class="menu-lateral">
           <h2>Menu do Sistema</h2>
           <nav class="navegacao">
@@ -262,6 +379,10 @@
         </aside>
       </div>
     </main>
+
+    <div class=""></div>
+
     <script src="javascript/display.js"></script>
+    <script src="javascript/login.js"></script>
   </body>
 </html>
