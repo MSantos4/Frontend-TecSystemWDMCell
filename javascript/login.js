@@ -1,5 +1,5 @@
 function login() {
-    var usuario = document.getElementById("loginform-usuario").value;
+    var usuario = document.getElementBy("loginform-usuario").value;
     var senha = document.getElementById("loginform-senha").value;
 
     const URL_API = "http://localhost:8080/login";
@@ -35,10 +35,5 @@ function logout() {
 function loginTeste() {
     var usuario = document.getElementById("loginform-usuario").value;
     var senha = document.getElementById("loginform-senha").value;
-
-    if (usuario === "admin" && senha === "admin") {
-        trocarTela('inicio');
-    } else {
-        alert("Usuário ou senha inválidos!");
-    }
+    trocarTela('inicio');
 }

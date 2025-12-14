@@ -5,45 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="styles/global.css" />
     <link rel="stylesheet" href="styles/sidebar.css" />
-    <link rel="stylesheet" href="styles/telainicio.css">
+    <link rel="stylesheet" href="styles/telainicio.css" />
+    <link rel="stylesheet" href="styles/login.css" />
     <title>WDM Cell</title>
   </head>
   <body>
     <main>
       <div class="tela tela-login">
-        <aside class="menu-lateral">
-          <h2>Menu do Sistema</h2>
-          <nav class="navegacao">
-            <ul>
-              <li onclick="trocarTela('inicio')">
-                <img src="assets/icons/home-icon.svg" alt="icone casa" /> Início
-              </li>
-              <li onclick="trocarTela('produtos')">
-                <img src="assets/icons/product-icon.svg" alt="" /> Produtos
-              </li>
-              <li onclick="trocarTela('clientes')">
-                <img src="assets/icons/customer-icon.svg" alt="" /> Clientes
-              </li>
-              <li onclick="trocarTela('vendas')">
-                <img src="assets/icons/cashier-icon.svg" alt="" /> Vendas
-              </li>
-              <li onclick="trocarTela('caixa')">
-                <img src="assets/icons/cashier-icon.svg" alt="" /> Caixa
-              </li>
-            </ul>
-          </nav>
-
-          <nav>
-            <ul>
-              <li onclick="trocarTela('funcionarios')">
-                <img src="assets/icons/adm-icon.svg" alt="" /> Administração
-              </li>
-              <li onclick="logout()">
-                <img src="assets/icons/logout-icon.svg" alt="" /> Sair
-              </li>
-            </ul>
-          </nav>
-        </aside>
+        <section class="tela-login-conteudo">
+          <div>
+            <div>
+              <img src="./assets/logo/logo-var2.svg" alt="Logo" />
+            </div>
+            <form>
+              <div>
+                <div>
+                  <label>Nome do usuário:</label>
+                  <input
+                    type="text"
+                    name="usuario"
+                    id="loginform-usuario"
+                    placeholder="Usuário"
+                  />
+                </div>
+                <div>
+                  <label>Senha:</label>
+                  <input
+                    type="senha"
+                    name="senha"
+                    id="loginform-senha"
+                    placeholder="Digite sua senha"
+                  />
+                </div>
+                <button onclick="loginTeste()" type="submit">Entrar</button>
+              </div>
+            </form>
+          </div>
+        </section>
       </div>
 
       <div class="tela tela-inicio" style="display: none">
@@ -80,7 +78,7 @@
             </ul>
           </nav>
         </aside>
-        <section>
+        <section class="tela-inicio-conteudo">
           <div>
             <div>
               <img src="./assets/logo/logo-var3.svg" alt="logo" />
@@ -181,7 +179,6 @@
             </div>
           </div>
         </section>
-
       </div>
 
       <div
