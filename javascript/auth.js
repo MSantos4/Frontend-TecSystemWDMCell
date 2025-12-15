@@ -1,5 +1,12 @@
-function login() {
-    var usuario = document.getElementBy("loginform-usuario").value;
+function verificarLogin() {
+    
+}
+
+
+function login(event) {
+    event.preventDefault();
+
+    var usuario = document.getElementById("loginform-usuario").value;
     var senha = document.getElementById("loginform-senha").value;
 
     const URL_API = "http://localhost:8080/login";
@@ -12,14 +19,16 @@ function login() {
         body: JSON.stringify({
             usuario: usuario,
             senha: senha
-        })
+        }),
+        credentials: 'include'
     })
+        .then(response => response.json())
         .then(data => {
-            if (data.token) {
-                // sucesso login, logica de troca de página deixando login hidden e tirando hidden da div inicio 
+            if (data && data.status === "Sucesso") {
                 trocarTela('inicio');
+                alert("Olá " + data.data.nome)
             } else {
-                // falha do login
+                alert(data.mensagem)
             }
         })
         .catch(error => {
@@ -30,10 +39,15 @@ function login() {
 
 function logout() {
     trocarTela('login');
+    var usuario = document.getElementById("loginform-usuario").value = "";
+    var senha = document.getElementById("loginform-senha").value = "";
 }
 
-function loginTeste() {
+function loginTeste(event) {
+    event.preventDefault();
     var usuario = document.getElementById("loginform-usuario").value;
     var senha = document.getElementById("loginform-senha").value;
     trocarTela('inicio');
+    var usuario = document.getElementById("loginform-usuario").value = "";
+    var senha = document.getElementById("loginform-senha").value = "";
 }
