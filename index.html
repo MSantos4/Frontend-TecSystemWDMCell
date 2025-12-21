@@ -371,100 +371,96 @@
       </div>
 
       <div class=" tela tela-caixa" style="display: none;">
-                <section class="tela-caixa-conteudo">
-                  <div>
-                    <div>
-                      <img src="./assets/logo/logo-var3.svg" alt="logo">
-                    </div>
+                <section class="main-content-cashierC">
 
-                    <div>
-                      <div>
-                        <div>
-                          <img src="./assets/icons/darkbluecashier-icon.svg" alt="">
+                  <header class="main-header-cashierC">
+                    <img src="./assets/logo/logo-var3.svg" alt="Logo">
+                  </header>
+
+                  <section class="sale-container-cashierC">
+                    <section class="left-panel-cashierC">
+
+                      <section class="cashier-cashierC">
+                        <header class="section-header-cashierC">
+                          <img src="./assets/icons/darkbluecashier-icon.svg">
                           <h3>Caixa</h3>
-                        </div>
-                        <div>
-                          <div>
-                            <div>
-                              <div>
-                                <select name="clientes" id="clientes">
-                                  <option value="vincularC">Vincular Clientes</option>
-                                </select>
-                              </div>
-                              <p>ou</p>
-                              <div>
-                                <button onclick="abrirModalNovoCliente()"><img
-                                    src="./assets/icons/darkbluecustomer-icon.svg">Novo Cliente</button>
-                              </div>
-                            </div>
-                            <div>
-                              <div>
-                                <select name="produtos" id="produtos">
-                                  <option value="vincularP">Produtos</option>
-                                </select>
-                              </div>
-                              <div>
-                                <button onclick="adicionarAoCarrinho()">Adicionar ao carrinho</button>
-                              </div>
-                            </div>
-                          </div>
-                          <div>
-                            <div>
-                              <select name="pagamento" id="pagamento">
-                                <option value="pagamento">Metodo de Pagamento</option>
-                                <option value="Débito">Débito</option>
-                                <option value="Crédito">Crédito</option>
-                              </select>
-                            </div>
-                            <div>
-                              <div>
-                                <label>Valor final</label>
-                                <div>
-                                  <p>R$</p>
-                                  <input type="text">
-                                </div>
-                              </div>
-                            </div>
-                            <div>
-                              <button>Confirmar Pagamento</button>
-                            </div>
-                          </div>
-                        </div>
-                        <div>
-                          <div>
-                            <img src="./assets/icons/darkblueproduct-icon.svg" alt="">
-                            <h3>Carrinho</h3>
-                          </div>
-                          <div>
-                            <table>
-                              <thead>
-                                <tr>
-                                  <th>Modelo</th>
-                                  <th>Valor</th>
-                                  <th>Ações</th>
-                                </tr>
-                              </thead>
-                              <tbody>
+                        </header>
 
-                              </tbody>
-                            </table>
-                          </div>
+                        <div class="client-actions-cashierC">
+                          <select class="select-cashierC">
+                            <option>Vincular Cliente</option>
+                          </select>
+
+                          <span class="divider-cashierC">OU</span>
+
+                          <button class="btn-outline-cashierC">
+                            <img src="./assets/icons/darkbluecustomer-icon.svg">
+                            Novo Cliente
+                          </button>
                         </div>
-                        <div>
-                          <div>
-                            <label for="desconto">Aplicar desconto</label>
-                            <div>
-                              <div>
-                                <p>%</p>
-                                <input type="text">
-                              </div>
-                              <button>Aplicar Desconto</button>
-                            </div>
+
+                        <div class="product-actions-cashierC">
+                          <label>Produtos</label>
+                          <select class="select-cashierC">
+                            <option>Produtos</option>
+                          </select>
+
+                          <button class="btn-primary-cashierC">Adicionar ao carrinho</button>
+                        </div>
+                      </section>
+
+                      <section class="cart-cashierC">
+                        <header class="section-header-cashierC">
+                          <img src="./assets/icons/darkblueproduct-icon.svg">
+                          <h3>Carrinho</h3>
+                        </header>
+
+                        <div class="cart-table-cashierC">
+                          <table>
+                            <thead>
+                              <tr>
+                                <th>Modelo</th>
+                                <th>Valor</th>
+                                <th>Ações</th>
+                              </tr>
+                            </thead>
+                            <tbody></tbody>
+                          </table>
+                        </div>
+                      </section>
+
+                      <section class="discount-cashierC">
+                        <label>Aplicar desconto</label>
+
+                        <div class="discount-actions-cashierC">
+                          <div class="input-icon">
+                            <span>%</span>
+                            <input type="text">
                           </div>
+
+                          <button class="btn-primary-desc-cashierC">Aplicar Desconto</button>
+                        </div>
+                      </section>
+
+                    </section>
+
+                    <section class="right-panel-cashierC">
+
+                      <select class="select-cashierC">
+                        <option>Método de Pagamento</option>
+                      </select>
+
+                      <div class="price-box-cashierC">
+                        <label>Valor Final</label>
+                        <div class="input-icon">
+                          <span>R$</span>
+                          <input type="text">
                         </div>
                       </div>
-                    </div>
-                  </div>
+
+                      <button class="btn-primary-cashierC">Confirmar Pagamento</button>
+                    </section>
+                  </section>
                 </section>
             </div>
           </div>
@@ -588,7 +584,7 @@
 
                 <div class="form-actions-productC">
                   <button type="button" class="btn-productC btn-primary-productC"
-                    onclick="salvarProduto()" >Cadastrar</button>
+                    onclick="salvarProduto()">Cadastrar</button>
                   <button type="button" class="btn-productC btn-secondary-productC"
                     onclick="fecharModalNovoProduto()">Cancelar</button>
                 </div>
@@ -649,7 +645,7 @@
                       </div>
                     </div>
                   </div>
-                  
+
                   <div class="form-column-productC">
 
                     <div class="form-group-productC">
