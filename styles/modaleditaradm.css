@@ -1,0 +1,253 @@
+.modal-editar-adm {
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.445);
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+.modal-editar-adm > div {
+    background-color: #fff;
+    width: 40%;
+    min-height: 30%;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    padding: 2vh 2vw;
+    border-radius: 3vh;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) {
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    margin-top: 2vh;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(1) {
+    width: 47%;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    margin-bottom: 1.3vh;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) label {
+    font-size: 1.8vh;
+    margin-left: .3vw;
+    margin-bottom: .5vh;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) input {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    padding: 1.5vh .5vw;
+    margin-bottom: .7vh;
+    border: 2px solid #0e7ac0;
+    border-radius: 1vh;
+    outline: none;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    margin-bottom: 1.3vh;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) label{
+    font-size: 1.8vh;
+    margin-left: .3vw;
+    margin-bottom: .5vh;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) input{
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    padding: 1.5vh .5vw;
+    margin-bottom: .7vh;
+    border: 2px solid #0e7ac0;
+    border-radius: 1vh;
+    outline: none;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3){
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    margin-bottom: 1.3vh;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) label{
+    font-size: 1.8vh;
+    margin-left: .3vw;
+    margin-bottom: .5vh;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) input{
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    padding: 1.5vh .5vw;
+    margin-bottom: .7vh;
+    border: 2px solid #0e7ac0;
+    border-radius: 1vh;
+    outline: none;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4){
+    width: 100%;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) button{
+    width: 100%;
+    padding: 1.4vh 0;
+    border: 1px solid #153555;
+    color: #fff;
+    font-size: 2vh;
+    border-radius: 1vh;
+    background-color: #153555;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .1s;
+    -webkit-box-shadow: 6px 10px 10px -10px rgba(0,0,0,0.8);
+    box-shadow: 6px 10px 10px -10px rgba(0,0,0,0.8);
+    
+    &:hover {
+        opacity: .85;
+    }
+    
+    &:active {
+        opacity: .95;
+    }
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(2){
+    width: 47%;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1){
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    margin-bottom: 1.3vh;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) label{
+    font-size: 1.8vh;
+    margin-left: .3vw;
+    margin-bottom: .5vh;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) input{
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    padding: 1.5vh .5vw;
+    margin-bottom: .7vh;
+    border: 2px solid #0e7ac0;
+    border-radius: 1vh;
+    outline: none;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2){
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    margin-bottom: 1.3vh;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) label{
+    font-size: 1.8vh;
+    margin-left: .3vw;
+    margin-bottom: .5vh;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) input{
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    padding: 1.5vh .5vw;
+    margin-bottom: .7vh;
+    border: 2px solid #0e7ac0;
+    border-radius: 1vh;
+    outline: none;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3){
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    margin-bottom: 1.3vh;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) label{
+    font-size: 1.8vh;
+    margin-left: .3vw;
+    margin-bottom: .5vh;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) select{
+    display: flex;
+    width: 100%;
+    flex-wrap: nowrap;
+    align-items: center;
+    padding: 1.5vh .5vw;
+    margin-bottom: .7vh;
+    border: 2px solid #0e7ac0;
+    border-radius: 1vh;
+    outline: none;
+    background: white;
+    cursor: pointer;
+    
+    &::placeholder{
+        font-weight: 600;
+        color: #0e7ac0;
+    }
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4){
+    width: 100%;
+}
+
+.modal-editar-adm > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) button{
+    width: 100%;
+    padding: 1.4vh 0;
+    border: 1px solid #3eaeb9;
+    color: #fff;
+    font-size: 2vh;
+    border-radius: 1vh;
+    background-color: #3eaeb9;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .1s;
+    -webkit-box-shadow: 6px 10px 10px -10px rgba(0,0,0,0.8);
+    box-shadow: 6px 10px 10px -10px rgba(0,0,0,0.8);
+    
+    &:hover {
+        opacity: .85;
+    }
+    
+    &:active {
+        opacity: .95;
+    }
+}

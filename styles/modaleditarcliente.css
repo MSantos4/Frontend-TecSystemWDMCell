@@ -1,0 +1,172 @@
+.overlay-customer {
+  width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.445);
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+.modal-customer {
+  background-color: #fff;
+  width: 40%;
+  padding: 2vh 2vw;
+  border-radius: 3vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header-customer {
+  margin-bottom: 2vh;
+}
+
+.modal-form-customer {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-general-customer {
+  display: flex;
+  justify-content: space-between;
+  gap: 2vw;
+}
+
+.form-column-customer {
+  width: 47%;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group-customer {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.3vh;
+}
+
+.form-group-customer label {
+  font-size: 1.8vh;
+  margin-left: 0.3vw;
+  margin-bottom: 0.5vh;
+}
+
+.form-group-customer input {
+  padding: 1.2vh 0.5vw;
+  border: 2px solid #0e7ac0;
+  border-radius: 1vh;
+  outline: none;
+}
+
+.btn-group-customer {
+  display: flex;
+  justify-content: space-between;
+  gap: 2vw;
+}
+
+.btn-customer {
+  width: 100%;
+  padding: 1.4vh 0;
+  font-size: 2vh;
+  font-weight: 600;
+  border-radius: 1vh;
+  cursor: pointer;
+  transition: opacity 0.1s;
+  margin-top: 2vh;
+  box-shadow: 6px 10px 10px -10px rgba(0, 0, 0, 0.8);
+
+  &:hover {
+    opacity: 0.85;
+  }
+
+  &:active {
+    opacity: 0.95;
+  }
+}
+
+.btn-primary-customer {
+  background-color: #153555;
+  border: 1px solid #153555;
+  color: #fff;
+}
+
+.btn-secondary-customer {
+  background-color: #3eaeb9;
+  border: 1px solid #3eaeb9;
+  color: #fff;
+}
+
+@media (max-width: 1024px) {
+  .modal-customer {
+    width: 60%;
+  }
+
+  .form-general-customer {
+    gap: 3vw;
+  }
+}
+
+@media (max-width: 768px) {
+  .modal-customer {
+    width: 80%;
+    padding: 3vh 4vw;
+  }
+
+  .form-group-customer label {
+    font-size: 1.7vh;
+  }
+
+  .btn-customer {
+    font-size: 1.9vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-customer {
+    width: 90%;
+    border-radius: 2vh;
+  }
+
+  .form-general-customer {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .form-column-customer {
+    width: 100%;
+  }
+
+  .btn-group-customer {
+    flex-direction: column;
+    gap: 1vh;
+  }
+
+  .btn-customer {
+    font-size: 1.8vh;
+  }
+}
+
+@media (max-width: 390px) {
+  .modal-customer {
+    width: 95%;
+    padding: 3vh 3vw;
+  }
+
+  .modal-header-customer h2 {
+    font-size: 2.2vh;
+    text-align: start;
+  }
+
+  .form-group-customer label {
+    font-size: 1.6vh;
+  }
+
+  .btn-customer {
+    font-size: 1.7vh;
+    padding: 1.2vh 0;
+  }
+}
