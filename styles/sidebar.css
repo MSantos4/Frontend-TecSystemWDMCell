@@ -16,7 +16,7 @@
 }
 
 .open-menu-button {
-    display: none;
+  display: none;
 }
 
 nav > ul {
@@ -59,10 +59,10 @@ nav > ul > li > button {
   display: none;
 }
 
-/* Estilos Base Mobile (dentro do seu media query) */
 @media (max-width: 768px) {
   .header-menu {
-    display: flex; /* Aparece apenas no mobile */
+    width: 100%;
+    display: flex; 
     justify-content: space-between;
     align-items: center;
     padding: 10px 20px;
@@ -75,8 +75,7 @@ nav > ul > li > button {
 
   .open-menu-button {
     display: flex;
-}
-
+  }
 
   .open-menu-button {
     background: none;
@@ -85,43 +84,40 @@ nav > ul > li > button {
   }
 
   .menu-lateral {
-    display: none; 
+    display: none;
     position: fixed;
     top: 0;
     left: 0;
-    width: 100% !important; 
+    width: 100% !important;
     height: 100vh;
     z-index: 1000;
-    transform: translateX(-100%); 
+    transform: translateX(-100%);
     transition: transform 0.3s ease-in-out;
-    padding: 20px;
+    padding: 1.2rem;
   }
 
- 
   .menu-lateral.active {
     display: flex !important;
     transform: translateX(0);
   }
 
   .close-menu-button {
-    display: block; 
+    display: flex;
     background: none;
     border: none;
     cursor: pointer;
   }
 
-  
   .menu-lateral > div:first-child {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
   }
 
-  
   .menu-lateral h2 {
     font-size: 1.5rem;
   }
+  
   nav > ul > li > button {
     padding: 15px;
     font-size: 1.1rem;
