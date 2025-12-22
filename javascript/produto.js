@@ -129,7 +129,7 @@ async function exibirProdutoPorId(id) {
     try {
         const response = await fetch(`${URL_API_PRODUTOS}/${id}`);
         const data = await response.json();
-        
+
         if (data && data.status === "Sucesso") {
             return data.data;
         }
@@ -155,7 +155,9 @@ async function listarProdutos() {
         const data = await response.json();
 
         if (data && data.status === "Sucesso") {
-            tabelaProdutos.innerHTML = data.data.map(produto => `
+            const produtos = data.data;
+
+            tabelaProdutos.innerHTML = produtos.map(produto => `
                 <tr>
                     <td>${produto.id}</td>
                     <td>${produto.marca}</td>
@@ -171,6 +173,27 @@ async function listarProdutos() {
                     </td>
                 </tr>
             `).join('');
+
+            let estoqueTotal = 0;
+            let valorCompraTotal = 0;
+            let valorVendaTotal = 0;
+
+            produtos.forEach(produto => {
+
+                estoqueTotal += Number(produto.estoque) || 0;
+                valorCompraTotal += Number(produto.preco_compra) || 0;
+                valorVendaTotal += Number(produto.preco_venda) || 0;
+            });
+
+            const lucroTotal = valorVendaTotal - valorCompraTotal;
+            
+            document.getElementById("estoqueProdutos-total").innerText = estoqueTotal;
+
+            const formatar = (valor) => valor.toLocaleString('pt-br', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            document.getElementById("valorCusto-total").innerText = formatar(valorCompraTotal);
+            document.getElementById("valorVenda-total").innerText = formatar(valorVendaTotal);
+            document.getElementById("lucroEstimado").innerText = formatar(lucroTotal);
         }
     } catch (error) {
         alert("Não foi possível conectar ao servidor.");
@@ -194,16 +217,16 @@ function deletarProdutoPorId(id) {
 // Função para limpar Formulário de cadastro de Produto
 function limparFormularioProduto() {
     document.getElementById("marcaProduto-cadastrar-form").value = "",
-    document.getElementById("modeloProduto-cadastrar-form").value = "",
-    document.getElementById("valorCompraProduto-cadastrar-form").value = "",
-    document.getElementById("valorVendaProduto-cadastrar-form").value = "",
-    document.getElementById("estoqueProduto-cadastrar-form").value = "",
-    document.getElementById("telaProduto-cadastrar-form").value = "",
-    document.getElementById("processadorProduto-cadastrar-form").value = "",
-    document.getElementById("armazenamentoProduto-cadastrar-form").value = "",
-    document.getElementById("memoriaProduto-cadastrar-form").value = "",
-    document.getElementById("bateriaProduto-cadastrar-form").value = "",
-    document.getElementById("sistemaProduto-cadastrar-form").value = "",
-    document.getElementById("pesoProduto-cadastrar-form").value = "",
-    document.getElementById("espessuraProduto-cadastrar-form").value = ""
+        document.getElementById("modeloProduto-cadastrar-form").value = "",
+        document.getElementById("valorCompraProduto-cadastrar-form").value = "",
+        document.getElementById("valorVendaProduto-cadastrar-form").value = "",
+        document.getElementById("estoqueProduto-cadastrar-form").value = "",
+        document.getElementById("telaProduto-cadastrar-form").value = "",
+        document.getElementById("processadorProduto-cadastrar-form").value = "",
+        document.getElementById("armazenamentoProduto-cadastrar-form").value = "",
+        document.getElementById("memoriaProduto-cadastrar-form").value = "",
+        document.getElementById("bateriaProduto-cadastrar-form").value = "",
+        document.getElementById("sistemaProduto-cadastrar-form").value = "",
+        document.getElementById("pesoProduto-cadastrar-form").value = "",
+        document.getElementById("espessuraProduto-cadastrar-form").value = ""
 }

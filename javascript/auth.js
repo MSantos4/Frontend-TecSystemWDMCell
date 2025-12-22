@@ -4,6 +4,12 @@ function verificarLogin() {
     if (localStorage.getItem("id")) {
         AfterLogin();
         trocarTela('inicio');
+
+        listarUltimaVenda();
+        listarEstoque();
+        listarProdutos();
+        listarClientes();
+        listarVendas();
     } else {
         trocarTela('login');
     }
@@ -11,19 +17,13 @@ function verificarLogin() {
 
 document.addEventListener("DOMContentLoaded", function () {
     // Executar funções de dados
-    listarUltimaVenda();
-    listarEstoque();
-    listarProdutos();
-    listarClientes();
-    listarVendas();
+
 
     const nivelPermissao = localStorage.getItem("nivel");
 
     if (nivelPermissao === "Gerente") {
         listarFuncionarios();
     }
-
-    // Verificar login por último
     verificarLogin();
 });
 
@@ -87,15 +87,9 @@ function logout() {
     });
 }
 
-function loginTeste(event) {
-    event.preventDefault();
-    trocarTela('inicio');
-    limparFormularioLogin();
-}
-
 function limparFormularioLogin() {
-    var usuario = document.getElementById("loginform-usuario").value = "";
-    var senha = document.getElementById("loginform-senha").value = "";
+    document.getElementById("loginform-usuario").value = "";
+    document.getElementById("loginform-senha").value = "";
 }
 
 function verificarNivelPermissao() {
@@ -103,6 +97,7 @@ function verificarNivelPermissao() {
     const btnAdmin = document.getElementById("button-administrador");
     const usuarioNomeSpan = document.getElementById("usuario-nome");
     const usuarioNivelStrong = document.getElementById("usuario-nivel-permissao");
+    const secaodesconto = document.querySelector(".discount-cashierC");
 
     if (usuarioNomeSpan) usuarioNomeSpan.textContent = localStorage.getItem("nome");
     if (usuarioNivelStrong) usuarioNivelStrong.textContent = nivelPermissao;
@@ -111,6 +106,7 @@ function verificarNivelPermissao() {
         if (nivelPermissao === "Gerente") {
             btnAdmin.style.display = "flex";
         } else {
+            secaodesconto.style.display = "none";
             btnAdmin.style.display = "none";
         }
     }

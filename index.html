@@ -195,15 +195,15 @@
                 <section class="stock-summary">
                   <div class="summary-header">
                     <h3>Produtos em estoque</h3>
-                    <span>220</span>
+                    <span id="estoqueProdutos-total"></span>
                   </div>
 
                   <div class="summary-values">
                     <div>
-                      <p>Valor do custo: <span>R$ 4000</span></p>
-                      <p>Valor da venda: <span>R$ 6000</span></p>
+                      <p>Valor do custo: R$<span id="valorCusto-total"></span></p>
+                      <p>Valor da venda: R$<span id="valorVenda-total"></span></p>
                     </div>
-                    <h3>Lucro estimado: R$ 6000</h3>
+                    <h3>Lucro estimado: R$ <span id="lucroEstimado"></span></h3>
                   </div>
                 </section>
 
@@ -430,7 +430,7 @@
                         </div>
                       </section>
 
-                      <section class="discount-cashierC">
+                      <section id="" class="discount-cashierC">
                         <label>Aplicar desconto</label>
 
                         <div class="discount-actions-cashierC">
@@ -439,7 +439,8 @@
                             <input id="descontoPagamento-form" type="text">
                           </div>
 
-                          <button onclick="aplicarDesconto()" class="btn-primary-desc-cashierC">Aplicar Desconto</button>
+                          <button onclick="aplicarDesconto()" class="btn-primary-desc-cashierC">Aplicar
+                            Desconto</button>
                         </div>
                       </section>
 
