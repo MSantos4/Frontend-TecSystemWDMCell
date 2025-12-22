@@ -64,6 +64,7 @@ function adicionarAoCarrinho() {
     if (estoqueAtual <= 0) return alert("Produto sem estoque!");
 
     const item = {
+        idTemp: Date.now() + Math.random(), 
         produtoId: parseInt(selectProd.value),
         nome: opcao.text.split(' - ')[0],
         quantidade: 1,
@@ -76,7 +77,8 @@ function adicionarAoCarrinho() {
 
 
 function atualizarTabelaCarrinho() {
-    const tbody = document.querySelector(".tela-caixa-conteudo table tbody");
+    const tbody = document.querySelector("#carrinho tbody");
+     
     const inputTotal = document.getElementById("valor-final-input");
     
     tbody.innerHTML = "";
@@ -88,7 +90,7 @@ function atualizarTabelaCarrinho() {
 
         const tr = document.createElement("tr");
         tr.innerHTML = `
-            <td>${item.modelo}</td>
+            <td>${item.nome}</td>
             <td>R$ ${item.valor.toFixed(2)}</td>
             <td>
                 <button onclick="removerDoCarrinho(${item.idTemp})" style="color: red; border: none; background: none; cursor: pointer;">
@@ -107,4 +109,79 @@ function atualizarTabelaCarrinho() {
 function removerDoCarrinho(idTemp) {
     carrinho = carrinho.filter(item => item.idTemp !== idTemp);
     atualizarTabelaCarrinho();
+}
+
+
+// Desconto incial
+let descontoGlobal = 0;
+
+function aplicarDesconto() {
+   const inputDesc = document.getElementById("descontoPagamento-form");
+    const valor = parseFloat(inputDesc.value);
+
+    if (isNaN(valor) || valor < 0 || valor > 100) {
+        alert("Insira um desconto válido (0-100)%");
+        return;
+    }
+
+    descontoGlobal = valor;
+    atualizarTabelaCarrinho();
+    alert(`Desconto de ${valor}% aplicado!`);
+}
+
+function gerarVenda() {
+    const clienteId = document.getElementById("clientes").value;
+    const metodoPagamento = document.querySelector(".right-panel-cashierC .select-cashierC").value;
+    
+    // Validações
+    if (!clienteId) return alert("Selecione um cliente!");
+    if (carrinho.length === 0) return alert("Carrinho vazio!");
+    if (metodoPagamento.includes("Método")) return alert("Selecione a forma de pagamento!");
+
+    // Cálculos de valores
+    const totalBruto = carrinho.reduce((acc, item) => acc + item.valor, 0);
+    const valorDescontoMoeda = descontoGlobal
+
+    const venda = {
+        pedido: {
+            clienteId: parseInt(clienteId),
+            funcionarioId: parseInt(localStorage.getItem("id")),
+            itens: carrinho.map(item => ({
+                produtoId: item.produtoId,
+                quantidade: item.quantidade
+            }))
+        },
+        caixa: {
+            tipoTransacao: metodoPagamento,
+            valor: totalBruto,            
+            desconto: valorDescontoMoeda   
+        }
+    };
+    return venda;
+}
+
+async function finalizarVenda() {
+    const dadosVenda = gerarVenda();
+    
+    if (!dadosVenda) return;
+
+    try {
+        const response = await fetch("http://localhost:8080/caixa", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(dadosVenda)
+        });
+
+        const data = await response.json();
+
+        if (data.status === "Sucesso") {
+            alert(data.mensagem);
+            location.reload(); 
+            document.getElementById("valor-final-input").value = "";
+        } else {
+            alert(response.mensagem);
+        }
+    } catch (error) {
+        console.error("Erro na requisição:", error);
+    }
 }

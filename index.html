@@ -387,7 +387,7 @@
                         </header>
 
                         <div class="client-actions-cashierC">
-                          <select class="select-cashierC">
+                          <select id="clientes" class="select-cashierC">
                             <option>Vincular Cliente</option>
                           </select>
 
@@ -401,11 +401,12 @@
 
                         <div class="product-actions-cashierC">
                           <label>Produtos</label>
-                          <select class="select-cashierC">
+                          <select id="produtos" class="select-cashierC">
                             <option>Produtos</option>
                           </select>
 
-                          <button class="btn-primary-cashierC">Adicionar ao carrinho</button>
+                          <button onclick="adicionarAoCarrinho()" type="button" class="btn-primary-cashierC">Adicionar
+                            ao carrinho</button>
                         </div>
                       </section>
 
@@ -416,7 +417,7 @@
                         </header>
 
                         <div class="cart-table-cashierC">
-                          <table>
+                          <table id="carrinho">
                             <thead>
                               <tr>
                                 <th>Modelo</th>
@@ -435,10 +436,10 @@
                         <div class="discount-actions-cashierC">
                           <div class="input-icon">
                             <span>%</span>
-                            <input type="text">
+                            <input id="descontoPagamento-form" type="text">
                           </div>
 
-                          <button class="btn-primary-desc-cashierC">Aplicar Desconto</button>
+                          <button onclick="aplicarDesconto()" class="btn-primary-desc-cashierC">Aplicar Desconto</button>
                         </div>
                       </section>
 
@@ -446,19 +447,22 @@
 
                     <section class="right-panel-cashierC">
 
-                      <select class="select-cashierC">
+                      <select id="metodoPagamento-form" class="select-cashierC">
                         <option>Método de Pagamento</option>
+                        <option value="Débito">Débito</option>
+                        <option value="Crédito">Crédito</option>
+                        <option value="Pix">Pix</option>
                       </select>
 
                       <div class="price-box-cashierC">
                         <label>Valor Final</label>
                         <div class="input-icon">
                           <span>R$</span>
-                          <input type="text">
+                          <input id="valor-final-input" type="text">
                         </div>
                       </div>
 
-                      <button class="btn-primary-cashierC">Confirmar Pagamento</button>
+                      <button onclick="finalizarVenda()" class="btn-primary-cashierC">Confirmar Pagamento</button>
                     </section>
                   </section>
                 </section>
