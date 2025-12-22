@@ -1,9 +1,64 @@
-html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    box-sizing: border-box;
-    list-style: none;
-    text-decoration: none;
+@font-face {
+  font-family: "Ubuntu";
+  src: url("fonts/Ubuntu-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Ubuntu";
+  src: url("/fonts/Ubuntu-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+
+  font-family: "Ubuntu", sans-serif;
+}
+
+main {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100%;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.conteudo-container {
+  flex-grow: 1;
+  width: 100%;
+}
+
+.tela {
+  width: 100%;
+  height: 100%;
+}
+
+.editar-button {
+  width: 2rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  transition: 0.2s;
+
+  img {
+    width: 0.9rem;
+  }
+
+  &:hover {
+    opacity: 0.9;
+  }
 }

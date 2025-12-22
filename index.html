@@ -1,23 +1,967 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WDM Cell</title>
-  </head>
-  <body>
-    <div class="tela tela-login"></div>
 
-    <div class="tela tela-inicio"></div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles/global.css" />
+  <link rel="stylesheet" href="styles/sidebar.css" />
+  <link rel="stylesheet" href="styles/telainicio.css" />
+  <link rel="stylesheet" href="styles/telaclientes.css" />
+  <link rel="stylesheet" href="styles/telaprodutos.css" />
+  <link rel="stylesheet" href="styles/telavendas.css" />
+  <link rel="stylesheet" href="styles/login.css" />
+  <link rel="stylesheet" href="styles/telaadm.css" />
+  <link rel="stylesheet" href="styles/modalnovoproduto.css" />
+  <link rel="stylesheet" href="styles/modaleditarproduto.css" />
+  <link rel="stylesheet" href="styles/modalnovocliente.css" />
+  <link rel="stylesheet" href="styles/modaleditarcliente.css" />
+  <link rel="stylesheet" href="styles/modalnovoadm.css" />
+  <link rel="stylesheet" href="styles/modaleditaradm.css" />
+  <link rel="stylesheet" href="styles/telacaixa.css" />
+  <title>WDM Cell</title>
+</head>
 
-    <div class="tela tela-clientes"></div>
+<body>
+  <main>
+    <div class="header-menu">
+      <button class="open-menu-button">
+        <img src="assets/icons/whitehamburgermenu-icon.svg" alt="menu-icon">
+      </button>
+      <div class="logo"></div>
+    </div>
 
-    <div class="tela tela-produtos"></div>
+    <aside class="menu-lateral">
+      <div>
+        <h2>Menu do Sistema</h2>
+        <button class="close-menu-button">
+          <img src="assets/icons/hamburgermenu-icon.svg" alt="menu-icon">
+        </button>
+      </div>
 
-    <div class="tela tela-funcionarios"></div>
+      <nav class="navegacao">
+        <ul>
+          <li>
+            <button onclick="trocarTela('inicio')">
+              <img src="assets/icons/home-icon.svg" alt="icone casa" /> Início
+            </button>
+          </li>
+          <li>
+            <button onclick="trocarTela('produtos')">
+              <img src="assets/icons/product-icon.svg" alt="" /> Produtos
+            </button>
+          </li>
+          <li>
+            <button onclick="trocarTela('clientes')">
+              <img src="assets/icons/customer-icon.svg" alt="" /> Clientes
+            </button>
+          </li>
+          <li>
+            <button onclick="trocarTela('vendas')">
+              <img src="assets/icons/cashier-icon.svg" alt="" /> Vendas
+            </button>
+          </li>
+          <li ">
+              <button onclick=" trocarTela('caixa')">
+            <img src="assets/icons/cashier-icon.svg" alt="" /> Caixa
+            </button>
+          </li>
+        </ul>
+      </nav>
 
-    <div class="tela tela-vendas"></div>
+      <nav>
+        <ul>
+          <li>
+            <button id="button-administrador" onclick="trocarTela('funcionarios')">
+              <img src="assets/icons/adm-icon.svg" alt="" /> Administração
+            </button>
+          </li>
+          <li>
+            <button onclick="logout()">
+              <img src="assets/icons/logout-icon.svg" alt="" /> Sair
+            </button>
 
-    <div class="tela tela-caixa"></div>
-  </body>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="conteudo-container">
+      <div class="tela tela-login">
+        <section class="tela-login-conteudo login-container">
+          <div class="login-logo">
+            <img src="./assets/logo/logo-var2.svg" alt="Logo da empresa">
+          </div>
+          <article class="login-box">
+            <form class="login-form">
+              <div class="form-group">
+                <label for="login">Nome do usuário</label>
+                <input type="text" id="loginform-usuario" name="usuario" placeholder="Usuário">
+              </div>
+
+              <div class="form-group">
+                <label for="password">Senha</label>
+                <input type="password" id="loginform-senha" name="senha" placeholder="Digite sua senha">
+              </div>
+              <button onclick="login(event)" type="submit" class="btn-login">Entrar</button>
+            </form>
+          </article>
+        </section>
+      </div>
+
+      <div class="tela tela-inicio" style="display: none">
+
+        <section class="tela-inicio-conteudo dashboard">
+
+          <div class="dashboard-container">
+            <header class="dashboard-header">
+              <img src="./assets/logo/logo-var3.svg" alt="Logo do sistema">
+            </header>
+
+            <main class="dashboard-content">
+
+              <section class="dashboard-left">
+
+                <header class="welcome-card">
+                  <h2>Seja bem-vindo(a): <span id="usuario-nome"></span></h2>
+                  <p>Nível de acesso: <strong id="usuario-nivel-permissao"></strong></p>
+                </header>
+
+                <section class="sales-section">
+                  <h1>Últimas Vendas</h1>
+
+                  <div class="table-container-left">
+                    <table class="tabela-ultimas-vendas" id="tabela-ultimas-vendas">
+                      <thead>
+                        <tr>
+                          <th>Marca</th>
+                          <th>Modelo</th>
+                        </tr>
+                      </thead>
+                      <tbody id="tabela-ultimas-vendas-corpo">
+                        <tr>
+                          <td id="marca"></td>
+                          <td id="modelo"></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+
+                <section class="quick-access">
+                  <h2>Acesso Rápido</h2>
+
+                  <div class="quick-access-items">
+                    <article class="quick-card" onclick="abrirModalNovoCliente()">
+                      <img src="./assets/icons/whitecustomer-icon.svg" alt="">
+                      <p>Novo Cliente</p>
+                    </article>
+
+                    <article class="quick-card" onclick="abrirModalNovoProduto()">
+                      <img src="./assets/icons/whiteproduct-icon.svg" alt="">
+                      <p>Novo Produto</p>
+                    </article>
+
+                    <article class="quick-card" onclick="trocarTela('caixa')">
+                      <img src="./assets/icons/whitecashier-icon.svg" alt="">
+                      <p>Nova Venda</p>
+                    </article>
+                  </div>
+                </section>
+              </section>
+
+              <div class="dashboard-right">
+                <section class="stock-section">
+                  <h2>Estoque</h2>
+
+                  <div class="table-container-right">
+                    <table id="tabela-estoque">
+                      <thead>
+                        <tr>
+                          <th>Modelo</th>
+                          <th>Quantidade</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td id="estoque-marca"></td>
+                          <td id="estoque-modelo"></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+
+                <section class="stock-summary">
+                  <div class="summary-header">
+                    <h3>Produtos em estoque</h3>
+                    <span>220</span>
+                  </div>
+
+                  <div class="summary-values">
+                    <div>
+                      <p>Valor do custo: <span>R$ 4000</span></p>
+                      <p>Valor da venda: <span>R$ 6000</span></p>
+                    </div>
+                    <h3>Lucro estimado: R$ 6000</h3>
+                  </div>
+                </section>
+
+              </div>
+
+            </main>
+
+          </div>
+        </section>
+      </div>
+
+      <div class="tela tela-clientes" style="display: none; ">
+        <section class="tela-clientes-conteudo">
+          <div>
+            <div>
+              <img src="./assets/logo/logo-var3.svg" alt="logo">
+            </div>
+            <div>
+              <div>
+                <img src="./assets/icons/darkbluecustomer-icon.svg" alt="">
+                <h3>Clientes</h3>
+              </div>
+              <div>
+                <table id="tabela-clientes" class="tabela-clientes">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Nome</th>
+                      <th>CPF</th>
+                      <th>Telefone</th>
+                      <th>Email</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <button onclick="abrirModalNovoCliente()">Novo Cliente</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="tela tela-produtos" style="display: none;">
+        <section class="content tela-produtos-conteudo">
+          <header class="content-header-product">
+            <img src="./assets/logo/logo-var3.svg" alt="Logo da empresa">
+          </header>
+          <section class="content-table-prod">
+            <header class="table-title-product">
+              <img src="./assets/icons/darkblueproduct-icon.svg">
+              <h3>Produto</h3>
+            </header>
+
+            <div class="table-container-prod">
+              <table id="tabela-produtos" class="tabela-produtos">
+                <thead class="thead-prod">
+                  <tr class="thead-tr-prod">
+                    <th>ID</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Armazenamento</th>
+                    <th>Bateria</th>
+                    <th>Memoria</th>
+                    <th>Estoque</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+
+                <tbody class="tbody-prod">
+                  <tr class="tbody-tr-prod">
+
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div class="content-actions-product">
+            <button onclick="abrirModalNovoProduto()" class="btn-primary-prod">Novo Produto</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="tela tela-funcionarios" style="display: none;">
+        <section class="content tela-funcionarios-conteudo">
+          <header class="content-header">
+            <img src="./assets/logo/logo-var3.svg" alt="Logo da empresa">
+          </header>
+
+          <section class="content-table">
+
+            <header class="table-title">
+              <img src="./assets/icons/darkblueadm-icon.svg" alt="">
+              <h3>Administradores</h3>
+            </header>
+
+            <div class="table-container">
+              <table id="tabela-funcionarios" class="tabela-funcionarios">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nome do funcionário</th>
+                    <th>Matrícula</th>
+                    <th>CPF</th>
+                    <th>Usuário</th>
+                    <th>Permissão</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+
+                </tbody>
+              </table>
+            </div>
+
+          </section>
+
+          <footer class="content-actions">
+            <button onclick="abrirModalNovoFuncionario()" class="btn-primary">Cadastrar funcionário</button>
+          </footer>
+        </section>
+      </div>
+
+      <div class="tela tela-vendas" style="display: none; ">
+        <section class="content tela-vendas-conteudo">
+          <div class="content-wrapper-cashier">
+
+            <header class="content-header-cashier">
+              <img src="./assets/logo/logo-var3.svg" alt="Logo">
+            </header>
+
+            <section class="sales-section-cashier">
+
+              <div class="section-title-cashier">
+                <img src="./assets/icons/darkbluecashier-icon.svg" alt="">
+                <h3>Vendas</h3>
+              </div>
+              <div class="table-card-cashier">
+                <table id="tabela-vendas" class="table-cashier tabela-vendas">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Nome do Cliente</th>
+                      <th>Quantidade de itens</th>
+                      <th>Valor Total</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+            <div class="actions-button-cashier">
+              <button onclick="trocarTela('caixa')"">Nova venda</button>
+                </div>
+        </div>
+    </section>
+      </div>
+
+      <div class=" tela tela-caixa" style="display: none;">
+                <section class="main-content-cashierC">
+
+                  <header class="main-header-cashierC">
+                    <img src="./assets/logo/logo-var3.svg" alt="Logo">
+                  </header>
+
+                  <section class="sale-container-cashierC">
+                    <section class="left-panel-cashierC">
+
+                      <section class="cashier-cashierC">
+                        <header class="section-header-cashierC">
+                          <img src="./assets/icons/darkbluecashier-icon.svg">
+                          <h3>Caixa</h3>
+                        </header>
+
+                        <div class="client-actions-cashierC">
+                          <select id="clientes" class="select-cashierC">
+                            <option>Vincular Cliente</option>
+                          </select>
+
+                          <span class="divider-cashierC">OU</span>
+
+                          <button class="btn-outline-cashierC">
+                            <img src="./assets/icons/darkbluecustomer-icon.svg">
+                            Novo Cliente
+                          </button>
+                        </div>
+
+                        <div class="product-actions-cashierC">
+                          <label>Produtos</label>
+                          <select id="produtos" class="select-cashierC">
+                            <option>Produtos</option>
+                          </select>
+
+                          <button onclick="adicionarAoCarrinho()" type="button" class="btn-primary-cashierC">Adicionar
+                            ao carrinho</button>
+                        </div>
+                      </section>
+
+                      <section class="cart-cashierC">
+                        <header class="section-header-cashierC">
+                          <img src="./assets/icons/darkblueproduct-icon.svg">
+                          <h3>Carrinho</h3>
+                        </header>
+
+                        <div class="cart-table-cashierC">
+                          <table id="carrinho">
+                            <thead>
+                              <tr>
+                                <th>Modelo</th>
+                                <th>Valor</th>
+                                <th>Ações</th>
+                              </tr>
+                            </thead>
+                            <tbody></tbody>
+                          </table>
+                        </div>
+                      </section>
+
+                      <section class="discount-cashierC">
+                        <label>Aplicar desconto</label>
+
+                        <div class="discount-actions-cashierC">
+                          <div class="input-icon">
+                            <span>%</span>
+                            <input id="descontoPagamento-form" type="text">
+                          </div>
+
+                          <button onclick="aplicarDesconto()" class="btn-primary-desc-cashierC">Aplicar Desconto</button>
+                        </div>
+                      </section>
+
+                    </section>
+
+                    <section class="right-panel-cashierC">
+
+                      <select id="metodoPagamento-form" class="select-cashierC">
+                        <option>Método de Pagamento</option>
+                        <option value="Débito">Débito</option>
+                        <option value="Crédito">Crédito</option>
+                        <option value="Pix">Pix</option>
+                      </select>
+
+                      <div class="price-box-cashierC">
+                        <label>Valor Final</label>
+                        <div class="input-icon">
+                          <span>R$</span>
+                          <input id="valor-final-input" type="text">
+                        </div>
+                      </div>
+
+                      <button onclick="finalizarVenda()" class="btn-primary-cashierC">Confirmar Pagamento</button>
+                    </section>
+                  </section>
+                </section>
+            </div>
+          </div>
+
+          <section id="modal-novo-produto" class="overlay-productC modal-novo-produto" style="display: none;">
+
+            <section class="modal-productC">
+              <header class="modal-header-productC">
+                <h2>Novo Produto</h2>
+              </header>
+
+              <form class="form-productC">
+
+                <div class="form-content-productC">
+
+                  <div class="form-column-productC">
+
+                    <div class="form-group-productC">
+                      <label>Marca</label>
+                      <select class="form-input-productC" id="marcaProduto-cadastrar-form">
+                        <option value="">Marca</option>
+                        <option value="samsung">Samsung</option>
+                        <option value="apple">Apple</option>
+                        <option value="xiaomi">Xiaomi</option>
+                        <option value="motorola">Motorola</option>
+                        <option value="asus">Asus</option>
+                        <option value="lg">LG</option>
+                        <option value="google">Google</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group-productC">
+                      <label>Modelo</label>
+                      <input type="text" class="form-input-productC" id="modeloProduto-cadastrar-form">
+                    </div>
+
+                    <div class="form-group-productC">
+                      <label>Valor de Compra</label>
+                      <input type="number" class="form-input-productC" id="valorCompraProduto-cadastrar-form">
+                    </div>
+
+                    <div class="form-group-productC">
+                      <label>Valor de Venda</label>
+                      <input type="number" class="form-input-productC" id="valorVendaProduto-cadastrar-form">
+                    </div>
+
+                    <div class="form-row-productC">
+                      <div class="form-group-productC">
+                        <label>Tela</label>
+                        <input type="text" class="form-input-productC" id="telaProduto-cadastrar-form">
+                      </div>
+
+                      <div class="form-group-productC">
+                        <label>Bateria</label>
+                        <input type="text" class="form-input-productC" id="bateriaProduto-cadastrar-form">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-column-productC">
+
+                    <div class="form-group-productC">
+                      <label>Estoque</label>
+                      <input type="number" class="form-input-productC" id="estoqueProduto-cadastrar-form">
+                    </div>
+
+                    <div class="form-row-productC">
+                      <div class="form-group-productC">
+                        <label>Memória</label>
+                        <select class="form-input-productC" id="memoriaProduto-cadastrar-form">
+                          <option value="">Memória</option>
+                          <option value="4GB">4GB</option>
+                          <option value="6GB">6GB</option>
+                          <option value="8GB">8GB</option>
+                          <option value="16GB">16GB</option>
+                          <option value="32GB">32GB</option>
+                          <option value="64GB">64GB</option>
+                        </select>
+                      </div>
+
+                      <div class="form-group-productC">
+                        <label>Armazenamento</label>
+                        <select class="form-input-productC" id="armazenamentoProduto-cadastrar-form">
+                          <option value="">Armazenamento</option>
+                          <option value="8GB">8GB</option>
+                          <option value="16GB">16GB</option>
+                          <option value="32GB">32GB</option>
+                          <option value="64GB">64GB</option>
+                          <option value="128GB">128GB</option>
+                          <option value="512GB">512GB</option>
+                          <option value="1T">1TB</option>
+                          <option value="2TB">2TB</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="form-row-productC">
+                      <div class="form-group-productC">
+                        <label>Peso</label>
+                        <input type="number" id="pesoProduto-cadastrar-form" class="form-input-productC">
+                      </div>
+
+                      <div class="form-group-productC">
+                        <label>Espessura</label>
+                        <input type="number" class="form-input-productC" id="espessuraProduto-cadastrar-form">
+                      </div>
+                    </div>
+
+                    <div class="form-group-productC">
+                      <label>Sistema</label>
+                      <input type="text" class="form-input-productC" id="sistemaProduto-cadastrar-form">
+                    </div>
+
+                    <div class="form-group-productC">
+                      <label>Processador</label>
+                      <input type="text" class="form-input-productC" id="processadorProduto-cadastrar-form">
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="form-actions-productC">
+                  <button type="button" class="btn-productC btn-primary-productC"
+                    onclick="salvarProduto()">Cadastrar</button>
+                  <button type="button" class="btn-productC btn-secondary-productC"
+                    onclick="fecharModalNovoProduto()">Cancelar</button>
+                </div>
+
+              </form>
+            </section>
+          </section>
+
+          <section id="modal-editar-produto" class="overlay-productC modal-editar-produto" style="display: none;">
+            <section class="modal-productC">
+              <header class="modal-header-productC">
+                <h2>Editar Produto</h2>
+              </header>
+
+              <form class="form-productC">
+
+                <div class="form-content-productC">
+                  <div class="form-column-productC">
+
+                    <div class="form-group-productC">
+                      <label>Marca</label>
+                      <select class="form-input-productC" id="marcaProduto-editar-form">
+                        <option value="">Marca</option>
+                        <option value="samsung">Samsung</option>
+                        <option value="apple">Apple</option>
+                        <option value="xiaomi">Xiaomi</option>
+                        <option value="motorola">Motorola</option>
+                        <option value="asus">Asus</option>
+                        <option value="lg">LG</option>
+                        <option value="google">Google</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group-productC">
+                      <label>Modelo</label>
+                      <input type="text" class="form-input-productC" id="modeloProduto-editar-form">
+                    </div>
+
+                    <div class="form-group-productC">
+                      <label>Valor de Compra</label>
+                      <input type="number" class="form-input-productC" id="valorCompraProduto-editar-form">
+                    </div>
+
+                    <div class="form-group-productC">
+                      <label>Valor de Venda</label>
+                      <input type="number" class="form-input-productC" id="valorVendaProduto-editar-form">
+                    </div>
+
+                    <div class="form-row-productC">
+                      <div class="form-group-productC">
+                        <label>Tela</label>
+                        <input type="text" class="form-input-productC" id="telaProduto-editar-form">
+                      </div>
+
+                      <div class="form-group-productC">
+                        <label>Bateria</label>
+                        <input type="text" class="form-input-productC" id="bateriaProduto-editar-form">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-column-productC">
+
+                    <div class="form-group-productC">
+                      <label>Estoque</label>
+                      <input type="number" class="form-input-productC" id="estoqueProduto-editar-form">
+                    </div>
+
+                    <div class="form-row-productC">
+                      <div class="form-group-productC">
+                        <label>Memória</label>
+                        <select class="form-input-productC" id="memoriaProduto-editar-form">
+                          <option value="">Memória</option>
+                          <option value="4GB">4GB</option>
+                          <option value="6GB">6GB</option>
+                          <option value="8GB">8GB</option>
+                          <option value="16GB">16GB</option>
+                          <option value="32GB">32GB</option>
+                          <option value="64GB">64GB</option>
+                        </select>
+                      </div>
+
+                      <div class="form-group-productC">
+                        <label>Armazenamento</label>
+                        <select class="form-input-productC" id="armazenamentoProduto-editar-form">
+                          <option value="">Armazenamento</option>
+                          <option value="8GB">8GB</option>
+                          <option value="16GB">16GB</option>
+                          <option value="32GB">32GB</option>
+                          <option value="64GB">64GB</option>
+                          <option value="128GB">128GB</option>
+                          <option value="512GB">512GB</option>
+                          <option value="1T">1TB</option>
+                          <option value="2TB">2TB</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="form-row-productC">
+                      <div class="form-group-productC">
+                        <label>Peso</label>
+                        <input type="number" id="pesoProduto-editar-form" class="form-input-productC">
+                      </div>
+
+                      <div class="form-group-productC">
+                        <label>Espessura</label>
+                        <input type="number" class="form-input-productC" id="espessuraProduto-editar-form">
+                      </div>
+                    </div>
+
+                    <div class="form-group-productC">
+                      <label>Sistema</label>
+                      <input type="text" class="form-input-productC" id="sistemaProduto-editar-form">
+                    </div>
+
+                    <div class="form-group-productC">
+                      <label>Processador</label>
+                      <input type="text" class="form-input-productC" id="processadorProduto-editar-form">
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="form-actions-productC">
+                  <button type="submit" class="btn-productC btn-primary-productC"
+                    onclick="salvarEdicaoProduto()">Cadastrar</button>
+                  <button type="button" class="btn-productC btn-secondary-productC"
+                    onclick="fecharModalEditarProduto()">Cancelar</button>
+                </div>
+
+              </form>
+            </section>
+          </section>
+
+          <section id="modal-novo-cliente" class="overlay-customer modal-editar-cliente" style="display: none;">
+            <article class="modal-customer">
+
+              <header class="modal-header-customer">
+                <h2>Novo Cliente</h2>
+              </header>
+
+              <form class="modal-form-customer">
+
+                <div class="form-general-customer">
+                  <div class="form-column-customer">
+
+                    <div class="form-group-customer">
+                      <label for="nome">Nome do Cliente</label>
+                      <input id="nomeCliente-form-cadastrar" type="text">
+                    </div>
+
+                    <div class="form-group-customer">
+                      <label for="cpf">CPF do Cliente</label>
+                      <input id="cpfCliente-form-cadastrar" type="text">
+                    </div>
+
+                  </div>
+
+                  <div class="form-column-customer">
+
+                    <div class="form-group-customer">
+                      <label for="email">Email</label>
+                      <input id="emailCliente-form-cadastrar" type="text">
+                    </div>
+
+                    <div class="form-group-customer">
+                      <label for="telefone">Telefone</label>
+                      <input id="telefoneCliente-form-cadastrar" type="text">
+                    </div>
+
+                  </div>
+                </div>
+                <div class="btn-group-customer">
+                  <button onclick="salvarCliente()" type="button" class="btn-customer btn-primary-customer">
+                    Confirmar
+                  </button>
+
+                  <button onclick="fecharModalNovoCliente()" type="button" class="btn-customer btn-secondary-customer">
+                    Cancelar
+                  </button>
+                </div>
+
+              </form>
+            </article>
+          </section>
+
+          <section id="modal-editar-cliente" class="overlay-customer modal-editar-cliente" style="display: none;">
+            <article class="modal-customer">
+
+              <header class="modal-header-customer">
+                <h2>Editar Cliente</h2>
+              </header>
+
+              <form class="modal-form-customer">
+
+                <div class="form-general-customer">
+                  <div class="form-column-customer">
+
+                    <div class="form-group-customer">
+                      <label for="nome">Nome do Cliente</label>
+                      <input id="nomeCliente-form-editar" type="text">
+                    </div>
+
+                    <div class="form-group-customer">
+                      <label for="cpf">CPF do Cliente</label>
+                      <input id="cpfCliente-form-editar" type="text">
+                    </div>
+
+                  </div>
+
+                  <div class="form-column-customer">
+
+                    <div class="form-group-customer">
+                      <label for="email">Email</label>
+                      <input id="emailCliente-form-editar" type="text">
+                    </div>
+
+                    <div class="form-group-customer">
+                      <label for="telefone">Telefone</label>
+                      <input id="telefoneCliente-form-editar" type="text">
+                    </div>
+
+                  </div>
+                </div>
+                <div class="btn-group-customer">
+                  <button onclick="salvarEdicaoCliente()" type="button" class="btn-customer btn-primary-customer">
+                    Confirmar
+                  </button>
+
+                  <button onclick="fecharModalEditarCliente()" type="button"
+                    class="btn-customer btn-secondary-customer">
+                    Cancelar
+                  </button>
+                </div>
+
+              </form>
+            </article>
+          </section>
+
+          <section id="modal-cadastrar-adm" class="modal-cadastrar-adm" style="display: none;">
+            <article class="modal-container-adm">
+
+              <header class="modal-header-adm">
+                <h2>Cadastrar Administrador</h2>
+              </header>
+
+              <form class="modal-form-adm">
+
+                <div class="form-general-adm">
+
+                  <div class="form-column-adm">
+                    <div class="form-group-adm">
+                      <label>Nome do Funcionário</label>
+                      <input id="nomeADM-cadastrar-form" type="text">
+                    </div>
+
+                    <div class="form-group-adm">
+                      <label>CPF</label>
+                      <input id="cpfADM-cadastrar-form" type="text">
+                    </div>
+
+                    <div class="form-group-adm">
+                      <label>Nova Senha</label>
+                      <input id="senhaADM-cadastrar-form" type="password">
+                    </div>
+                  </div>
+
+                  <div class="form-column-adm">
+                    <div class="form-group-adm">
+                      <label>Matrícula do Funcionário</label>
+                      <input id="matriculaADM-cadastrar-form" type="text">
+                    </div>
+
+                    <div class="form-group-adm">
+                      <label>Usuário</label>
+                      <input id="usuarioADM-cadastrar-form" type="text">
+                    </div>
+
+                    <div class="form-group-adm">
+                      <label>Permissão</label>
+                      <select id="nivelPermissaoAdm-cadastrar-form">
+                        <option value="">Nível de Permissão</option>
+                        <option value="Gerente">Gerente</option>
+                        <option value="Atendente">Atendente</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="btn-group-adm">
+                  <button onclick="salvarFuncionario()" type="button" class="btn-adm btn-primary-adm">
+                    Cadastrar
+                  </button>
+
+                  <button onclick="fecharModalCadastrarFuncionario()" type="button" class="btn-adm btn-secondary-adm">
+                    Cancelar
+                  </button>
+                </div>
+              </form>
+            </article>
+          </section>
+
+          <section id="modal-editar-adm" class="modal-editar-adm" style="display: none;">
+            <article class="modal-container-adm">
+
+              <header class="modal-header-adm">
+                <h2>Editar Administrador</h2>
+              </header>
+
+              <form class="modal-form-adm">
+
+                <div class="form-general-adm">
+
+                  <div class="form-column-adm">
+                    <div class="form-group-adm">
+                      <label>Nome do Funcionário</label>
+                      <input id="nomeADM-editar-form" type="text">
+                    </div>
+
+                    <div class="form-group-adm">
+                      <label>CPF</label>
+                      <input id="cpfADM-editar-form" type="text">
+                    </div>
+
+                    <div class="form-group-adm">
+                      <label>Nova Senha</label>
+                      <input id="senhaADM-editar-form" type="password">
+                    </div>
+                  </div>
+
+                  <div class="form-column-adm">
+                    <div class="form-group-adm">
+                      <label>Matrícula do Funcionário</label>
+                      <input id="matriculaADM-editar-form" type="text">
+                    </div>
+
+                    <div class="form-group-adm">
+                      <label>Usuário</label>
+                      <input id="usuarioADM-editar-form" type="text">
+                    </div>
+
+                    <div class="form-group-adm">
+                      <label>Permissão</label>
+                      <select id="nivelPermissaoAdm-editar-form">
+                        <option value="">Nível de Permissão</option>
+                        <option value="Gerente">Gerente</option>
+                        <option value="Atendente">Atendente</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="btn-group-adm">
+                  <button onclick="salvarEdicaoFuncionario()" type="button" class="btn-adm btn-primary-adm">
+                    Confirmar
+                  </button>
+
+                  <button onclick="fecharModalEditarFuncionario()" type="button" class="btn-adm btn-secondary-adm">
+                    Cancelar
+                  </button>
+                </div>
+              </form>
+            </article>
+          </section>
+  </main>
+  <script src="javascript/display.js"></script>
+  <script src="javascript/auth.js"></script>
+  <script src="javascript/vendas.js"></script>
+  <script src="javascript/produto.js"></script>
+  <script src="javascript/cliente.js"></script>
+  <script src="javascript/modal.js"></script>
+  <script src="javascript/funcionario.js"></script>
+  <script src="javascript/caixa.js"></script>
+</body>
+
 </html>

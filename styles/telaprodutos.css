@@ -1,0 +1,239 @@
+.content {
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.content-header-product {
+    width: 90%;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1vh;
+    margin-bottom: 2vh;
+}
+
+.content-header-product img {
+    height: 3vh;
+}
+
+.content-table-prod {
+    width: 90%;
+    height: 80%;
+    display: flex;
+    flex-direction: column;
+}
+
+.table-title-product {
+    display: flex;
+    align-items: center;
+    gap: 0.6vw;
+    margin-bottom: 2vh;
+}
+
+.table-title-product img {
+    height: 3.5vh;
+    margin-right: 1vw;
+}
+
+.table-container-prod {
+    width: 100%;
+    height: 80%;
+    overflow-y: auto;
+    border-radius: 2.5vh;
+    box-shadow: 5px 3px 10px 3px rgba(0,0,0,0.2);
+}
+
+.tabela-produtos {
+    width: 100%;
+    border-collapse: collapse;
+    overflow-y: scroll;
+}
+
+.thead-prod{
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.thead-prod .thead-tr-prod {
+    background: #3eaeb9;
+    height: 5vh;
+    border: 1px solid #d6d6d6;
+    color: #fff;
+    font-size: 1.8vh;
+    text-align: center;
+    line-height: 4vh;
+}
+
+.tbody-prod .tbody-tr-prod td {
+    text-align: center;
+    font-size: 1.vh;
+    padding: 1vh;
+}
+
+.content-actions-product {
+    width: 90%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-primary-prod {
+    background-color: #0e7ac0;
+    padding: 1.2vh 4vw;
+    color: #fff;
+    border: none;
+    border-radius: 1vh;
+    font-size: 1.8vh;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 6px 10px 10px -10px rgba(0,0,0,0.8);
+    transition: opacity 0.1s;
+
+    &:hover{
+        opacity: 0.85;
+    }
+
+    &:active{
+        opacity: 0.95;
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 1024px) {
+
+    .content-header-product img {
+        height: 3.5vh;
+    }
+
+    .thead-prod .thead-tr-prod {
+        font-size: 1.3vh;
+    }
+
+    .tbody-prod .tbody-tr-prod td {
+        font-size: 1.1vh;
+    }
+}
+
+@media (max-width: 915px){
+   .thead-prod .thead-tr-prod {
+        font-size: 1vh;
+    }
+
+    .tbody-prod .tbody-tr-prod {
+        font-size: 1vh;
+    }
+}
+
+
+@media (max-width: 768px) {
+    body {
+        flex-direction: row;
+    }
+
+    .content {
+        width: 100%;
+    }
+
+    .table-container-prod {
+        overflow-x: auto;
+    }
+
+    .content-actions-product {
+        margin-top: 3vh;
+    }
+}
+
+@media (max-width: 480px) {
+
+    body {
+        flex-direction: column;
+    }
+
+    .content {
+        width: 100%;
+        align-items: center;
+    }
+
+    .content-header-product {
+        width: 90%;
+        justify-content: flex-end;
+        margin-top: 1.5vh;
+        margin-bottom: 3vh;
+    }
+
+    .content-header-product img {
+        height: 3vh;
+    }
+
+    .table-title-product {
+        width: 100%;
+        justify-content: flex-start;
+        margin-bottom: 2vh;
+    }
+
+    .table-title-product h3 {
+        font-size: 2.2vh;
+    }
+
+    .table-container-prod {
+        width: 100%;
+        height: 45vh;
+        overflow-x: auto;
+    }
+
+    .tabela-produtos {
+        width: 100%;
+        border-collapse: collapse;
+        overflow-x: auto;
+    }
+    .thead-prod .thead-tr-prod {
+        height: 5vh;
+        font-size: 1.9vh;
+    }
+
+    .tbody-prod .tbody-tr-prod td {
+        font-size: 1.8vh;
+    }
+
+    .content-actions-product {
+        width: 90%;
+        justify-content: center;
+    }
+
+    .btn-primary-prod {
+        width: 100%;
+        font-size: 2vh;
+        padding: 1.4vh;
+        border-radius: 1vh;
+    }
+}
+
+@media (max-width: 390px) {
+
+    .table-title-product{
+        justify-content: flex-start;
+    }
+
+    .table-title-product h3 {
+        font-size: 2vh;
+    }
+
+    .thead-prod .thead-tr-prod {
+        font-size: 1.7vh;
+        height: 4.8vh;
+    }
+
+   .thead-prod .thead-tr-prod td {
+        font-size: 1.6vh;
+    }
+
+    .btn-primary-prod {
+        margin-top: 1vh;
+        font-size: 1.8vh;
+        padding: 1.3vh;
+    }
+}

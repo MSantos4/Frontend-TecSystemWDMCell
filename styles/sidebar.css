@@ -1,0 +1,130 @@
+.menu-lateral {
+  width: 18%;
+  height: 100vh;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2vw;
+  box-sizing: border-box;
+  border-right: 1px solid #dddd;
+}
+.menu-lateral h2 {
+  color: #0e7ac0;
+  font-weight: 300;
+  font-size: 1.4vw;
+}
+
+.open-menu-button {
+    display: none;
+}
+
+nav > ul {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.8vw;
+  list-style: none;
+}
+
+nav > ul > li > button {
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+  padding: 0.6vw;
+  width: 100%;
+
+  cursor: pointer;
+  border-radius: 1vw;
+  color: #0e7ac0;
+  border: none;
+
+  transition: 0.1s;
+
+  &:hover {
+    background: #0e7ac015;
+  }
+
+  &:active {
+    background: #0e7ac030;
+  }
+}
+
+.header-menu {
+  display: none;
+}
+
+.close-menu-button {
+  display: none;
+}
+
+/* Estilos Base Mobile (dentro do seu media query) */
+@media (max-width: 768px) {
+  .header-menu {
+    display: flex; /* Aparece apenas no mobile */
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #0e7ac0;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+
+  .open-menu-button {
+    display: flex;
+}
+
+
+  .open-menu-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .menu-lateral {
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100% !important; 
+    height: 100vh;
+    z-index: 1000;
+    transform: translateX(-100%); 
+    transition: transform 0.3s ease-in-out;
+    padding: 20px;
+  }
+
+ 
+  .menu-lateral.active {
+    display: flex !important;
+    transform: translateX(0);
+  }
+
+  .close-menu-button {
+    display: block; 
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  
+  .menu-lateral > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+
+  
+  .menu-lateral h2 {
+    font-size: 1.5rem;
+  }
+  nav > ul > li > button {
+    padding: 15px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+  }
+}

@@ -1,0 +1,236 @@
+.overlay-productC {
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.445);
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+.modal-productC {
+  background: #fff;
+  width: 70vw;
+  max-width: 1100px;
+  max-height: 90vh;
+  border-radius: 1.5vw;
+  padding: 2vw;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.modal-header-productC {
+  margin-bottom: 2vh;
+}
+
+.modal-header-productC h2 {
+  color: #163a5f;
+  font-size: 2vw;
+}
+
+.form-productC {
+  display: flex;
+  flex-direction: column;
+  gap: 2vh;
+  box-sizing: border-box;
+}
+
+.form-content-productC {
+  display: flex;
+  gap: 3vw;
+  box-sizing: border-box;
+}
+
+.form-column-productC {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5vh;
+  box-sizing: border-box;
+}
+
+.form-group-productC {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.form-group-productC label {
+  font-size: 1.1vw;
+  color: #666;
+  margin-bottom: 0.6vh;
+}
+
+.form-input-productC {
+  width: 100%;
+  height: 5vh;
+  min-height: 42px;
+  padding: 0 1vw;
+  border-radius: 1vw;
+  border: 2px solid #1e90ff;
+  outline: none;
+  font-size: 1.1vw;
+  box-sizing: border-box;
+}
+
+.form-input-productC:focus {
+  border-color: #0d6efd;
+}
+
+.form-row-productC {
+  display: flex;
+  gap: 1vw;
+  box-sizing: border-box;
+}
+
+.form-row-productC .form-group-productC {
+  width: 100%;
+}
+
+.form-actions-productC {
+  display: flex;
+  gap: 2vw;
+  box-sizing: border-box;
+}
+
+.btn-productC {
+  width: 100%;
+  height: 6vh;
+  min-height: 46px;
+  border-radius: 1vw;
+  border: none;
+  font-size: 1.2vw;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.btn-productC:hover {
+  opacity: 0.9;
+}
+
+.btn-primary-productC {
+  background: #163a5f;
+}
+
+.btn-secondary-productC {
+  background: #45b3b8;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .modal-productC {
+    width: 80vw;
+  }
+
+  .modal-header-productC h2 {
+    font-size: 2.5vw;
+  }
+
+  .form-group-productC label,
+  .form-input-productC,
+  .btn-productC {
+    font-size: 1.6vw;
+  }
+}
+
+@media (max-width: 900px) {
+  .modal-productC {
+    width: 90vw;
+  }
+
+  .form-content-productC {
+    gap: 4vw;
+  }
+
+  .form-group-productC label,
+  .form-input-productC,
+  .btn-productC {
+    font-size: 2vw;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-content-productC {
+    flex-direction: column;
+  }
+
+  .form-column-productC {
+    width: 100%;
+  }
+}
+
+@media (max-width: 540px) {
+  .overlay-productC {
+    padding: 0;
+  }
+
+  .modal-productC {
+    width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+    padding: 4vw;
+  }
+
+  .modal-header-productC h2 {
+    font-size: 5vw;
+  }
+
+  .form-productC {
+    gap: 2.5vh;
+  }
+
+  .form-row-productC {
+    flex-direction: column;
+    gap: 1.5vh;
+  }
+
+  .form-actions-productC {
+    flex-direction: column;
+    gap: 1.5vh;
+  }
+
+  .form-group-productC label {
+    font-size: 3.5vw;
+  }
+
+  .form-input-productC {
+    height: 6vh;
+    font-size: 3.8vw;
+    border-radius: 2vw;
+  }
+
+  .btn-productC {
+    height: 6.5vh;
+    font-size: 4vw;
+    border-radius: 2vw;
+  }
+}
+
+@media (max-width: 390px) {
+  .modal-header-productC h2 {
+    font-size: 4.5vw;
+  }
+
+  .form-group-productC label {
+    font-size: 3.2vw;
+  }
+
+  .form-input-productC {
+    font-size: 3.5vw;
+    height: 5.8vh;
+  }
+
+  .btn-productC {
+    font-size: 3.8vw;
+    height: 6vh;
+  }
+}

@@ -1,0 +1,466 @@
+.dashboard {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+}
+
+.dashboard-container {
+  width: 90%;
+  height: 95%;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+
+.dashboard-header {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  margin-bottom: 2vh;
+}
+
+.dashboard-header img {
+  height: 2.8vh;
+}
+
+.dashboard-content {
+  flex: 1;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 3vh;
+}
+
+.dashboard-left {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 5vh;
+}
+
+.welcome-card {
+  background: #f1f1f1;
+  height: 8vh;
+  border-radius: 2vh;
+  padding: 2vh 1.5vw;
+  display: flex;
+  flex-wrap: nowrap;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2vh;
+  box-shadow: 5px 8px 14px -8px rgba(0, 0, 0, 0.16);
+  margin-bottom: 5vh;
+}
+
+.welcome-card h2 {
+  font-size: 2.2vh;
+  color: #0a4f83;
+}
+
+.welcome-card span {
+  color: #0a4f83;
+}
+
+.welcome-card p {
+  font-size: 1.9vh;
+  color: #0e7ac0;
+}
+
+.sales-section h1,
+.stock-section h2 {
+  font-size: 3vh;
+  margin-bottom: 1.5vh;
+}
+
+.sales-section {
+  height: 30%;
+  margin-bottom: 5vh;
+}
+
+.table-container-left {
+  height: 100%;
+  border-radius: 2.5vh;
+  box-shadow: 5px 3px 10px rgba(0, 0, 0, 0.2);
+  overflow-y: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow-y: auto;
+}
+
+thead {
+  background: #3eaeb9;
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+thead th {
+  height: 5vh;
+  font-size: 2.2vh;
+}
+
+tbody td {
+  text-align: center;
+  font-size: 2vh;
+  padding: 1vh 0;
+}
+
+.quick-access h2 {
+  font-size: 2.8vh;
+  margin-bottom: 2vh;
+}
+
+.quick-access-items {
+  width: 100%;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 2vw;
+}
+
+.quick-card {
+  width: 20%;
+  padding: 2vh 0.8vw;
+  background: #0e7ac0;
+  color: #fff;
+  border-radius: 1.2vh;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1vh;
+  box-shadow: 5px 8px 14px -8px rgba(0, 0, 0, 0.8);
+
+  transition: .1s;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  &:active {
+    opacity: 0.9;
+  }
+
+}
+
+.quick-card p {
+  font-size: 1.8vh;
+  font-weight: 600;
+}
+
+.quick-card img {
+  height: 3vh;
+}
+
+/* Right column */
+.dashboard-right {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  gap: 4vh;
+}
+
+.stock-section {
+  height: 61%;
+  margin-bottom: 4vh;
+}
+
+.table-container-right {
+  height: 90%;
+  border-radius: 2.5vh;
+  box-shadow: 5px 3px 10px rgba(0, 0, 0, 0.2);
+  overflow: auto;
+}
+
+.stock-summary {
+  background: #0e7ac0;
+  color: #fff;
+  padding: 1.3vw;
+  height: 15vh;
+  border-radius: 3vh;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+}
+
+.summary-header span,
+.summary-header h3 {
+  font-size: 2.5vh;
+}
+
+.summary-values {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+
+.summary-values p,
+.summary-values h3 {
+  font-size: 2vh;
+}
+
+@media (max-width: 1024px) {
+  body {
+    flex-direction: column;
+  }
+
+  .dashboard-left {
+    width: 50%;
+  }
+
+  .dashboard-right {
+    width: 45%;
+  }
+
+  .welcome-card h2,
+  .welcome-card p {
+    font-size: 1.7vh;
+  }
+
+  .quick-card {
+    width: 30%;
+  }
+
+  .quick-card p {
+    font-size: 1.1vh;
+  }
+
+  thead th {
+    font-size: 1.7vh;
+  }
+
+  tbody td {
+    font-size: 1.5vh;
+  }
+
+  .stock-summary {
+    height: 20vh;
+    flex-direction: column;
+    padding: 3vw;
+  }
+
+  .summary-header h3,
+  .summary-header span {
+    font-size: 2vh;
+  }
+
+  .summary-values {
+    gap: 2vh;
+  }
+
+  .summary-values p {
+    font-size: 1.8vh;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+  }
+
+  .dashboard {
+    height: auto;
+    padding: 2vh 0;
+  }
+
+  .dashboard-container {
+    width: 95%;
+    height: auto;
+  }
+
+  .dashboard-content {
+    flex-direction: column;
+    gap: 6vh;
+  }
+
+  .dashboard-left,
+  .dashboard-right {
+    width: 100%;
+  }
+
+  .welcome-card {
+    height: auto;
+  }
+
+  .quick-access-items {
+    gap: 2vw;
+  }
+
+  .quick-card {
+    width: 30%;
+  }
+
+  .sales-section,
+  .stock-section {
+    height: 25vh;
+  }
+
+  .stock-summary {
+    flex-direction: row;
+  }
+
+  .summary-header,
+  .summary-values {
+    padding: 1.5vw;
+  }
+
+  .summary-header h3,
+  .summary-header span {
+    font-size: 2.5vh;
+  }
+
+  .summary-values p,
+  .summary-values h3 {
+    font-size: 2.2vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header {
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .dashboard-header img {
+    height: 2.7vh;
+  }
+
+  .dashboard-content {
+    gap: 4vh;
+  }
+
+  .welcome-card {
+    padding: 2vh;
+    gap: 1vh;
+  }
+
+  .welcome-card h2 {
+    font-size: 1.8vh;
+  }
+
+  .welcome-card p {
+    font-size: 1.6vh;
+  }
+
+  .sales-section,
+  .stock-section {
+    height: 20vh;
+  }
+
+  thead th {
+    font-size: 1.7vh;
+  }
+
+  tbody td {
+    font-size: 1.6vh;
+  }
+
+  .quick-access-items {
+    justify-content: space-between;
+  }
+
+  .quick-card {
+    width: 30%;
+    padding: 1.8vh 1vw;
+  }
+
+  .quick-card img {
+    height: 2.5vh;
+  }
+
+  .quick-card p {
+    font-size: 1.5vh;
+  }
+
+  .stock-summary {
+    flex-direction: row;
+    height: 16vh;
+  }
+
+  .summary-header {
+    flex-direction: column;
+    justify-content: start;
+  }
+
+  .summary-header,
+  .summary-values {
+    padding: 1.5vw;
+  }
+
+  .summary-values p,
+  .summary-values h3 {
+    font-size: 1.6vh;
+  }
+}
+
+@media (max-width: 390px) {
+  .dashboard-header {
+    justify-content: flex-end;
+  }
+
+  .dashboard-container {
+    width: 92%;
+  }
+
+  .welcome-card h2 {
+    font-size: 1.6vh;
+  }
+
+  .welcome-card p {
+    font-size: 1.4vh;
+  }
+
+  .sales-section,
+  .stock-section {
+    height: 20vh;
+  }
+
+  .sales-section h1,
+  .stock-section h2,
+  .quick-access h2 {
+    font-size: 2.2vh;
+  }
+
+  .quick-card {
+    width: 32%;
+    padding: 1.5vh 1vw;
+  }
+
+  .quick-card p {
+    font-size: 1.4vh;
+  }
+
+  .stock-summary {
+    flex-direction: row;
+    height: 16vh;
+  }
+
+  .summary-header {
+    flex-direction: column;
+    justify-content: start;
+  }
+
+  .summary-header,
+  .summary-values {
+    padding: 1.5vw;
+  }
+
+  .summary-values p,
+  .summary-values h3 {
+    font-size: 1.6vh;
+  }
+}
