@@ -97,6 +97,7 @@ function verificarNivelPermissao() {
     const btnAdmin = document.getElementById("button-administrador");
     const usuarioNomeSpan = document.getElementById("usuario-nome");
     const usuarioNivelStrong = document.getElementById("usuario-nivel-permissao");
+    const secaodesconto = document.querySelector(".discount-cashierC");
 
     if (usuarioNomeSpan) usuarioNomeSpan.textContent = localStorage.getItem("nome");
     if (usuarioNivelStrong) usuarioNivelStrong.textContent = nivelPermissao;
@@ -105,6 +106,7 @@ function verificarNivelPermissao() {
         if (nivelPermissao === "Gerente") {
             btnAdmin.style.display = "flex";
         } else {
+            secaodesconto.style.display = "none";
             btnAdmin.style.display = "none";
         }
     }

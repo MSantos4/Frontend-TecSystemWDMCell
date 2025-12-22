@@ -28,6 +28,7 @@ async function salvarFuncionario() {
         const data = await response.json();
         alert(data.mensagem);
 
+        fecharModalCadastrarFuncionario()
         listarFuncionarios();
 
     } catch (error) {
